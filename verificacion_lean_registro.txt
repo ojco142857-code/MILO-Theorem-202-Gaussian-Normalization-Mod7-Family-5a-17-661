@@ -1,0 +1,12 @@
+[2026-12-30] Compilación Lean 4.36.0 + Mathlib (LEAN_NUM_THREADS=1, -j 1)
+Comando 1: lean -j 1 -o /tmp/t202_build/Teorema202Normalized7.olean Teorema202Normalized7.lean
+T202_EXIT_1=0
+
+Comando 2: lean -j 1 -o /tmp/t202_build/Teorema202Normalized7Verificado.olean Teorema202Normalized7Verificado.lean
+'MILO.Teorema202.teorema_202_normalized7' depends on axioms: [propext, Quot.sound]
+'MILO.Teorema202.motor1_normas_gaussianas_5_17_661' depends on axioms: [propext]
+'MILO.Teorema202.motor2_evaluacion_explicita_mod7' depends on axioms: [propext, Quot.sound]
+'MILO.Teorema202.motor3_periodicidad_orden4_mod7' depends on axioms: [propext, Quot.sound]
+'MILO.Teorema202.motor4_colapso_y_cancelacion_mod7' depends on axioms: [propext, Quot.sound]
+'MILO.Teorema202.teorema_maestro_202' depends on axioms: [propext, Quot.sound]
+T202_EXIT_2=0

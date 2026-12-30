@@ -1,0 +1,227 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcommand{\tablacaption}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Demostraci\'on completa del Teorema \#202 de MILO (\texttt{normalized7})}\\[0.5em]
+{\large Normalizaci\'on exacta en $\mathbb{F}_7[i]$ de las fases gaussianas de $L = 5^a \cdot 17 \cdot 661$}\\[0.8em]
+{\normalsize Guillermo Antonio Rojas Avil\'es}\\
+{\small MILO, Honda, Tolima, Colombia \quad --- \quad \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 29 de diciembre de 2026}
+\end{center}
+
+\section{Introducci\'on y alcance del resultado}
+
+Este documento expone la demostraci\'on paso a paso, autocontenida y verificada formalmente del Teorema \#202 del \'Indice Maestro de MILO (\texttt{normalized7}), extra\'ido de \path{FORMAL_N3/Codigo01_MILO661_Bloque1_Mod7_Normas_Barrera.lean} (l\'ineas 82--85), dentro del programa sobre cuadrados m\'agicos $3\times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \Z_{>0}$), distintos y primitivos con las ocho sumas m\'agicas iguales.
+
+En el Bloque Modular 1 del C\'odigo \#1 de MILO (Nivel 3, familia infinita $L = 5^a \cdot 17 \cdot 661$, $a \ge 1$), el cierre de la rama $c = 1$ se realiza reduciendo las etiquetas gaussianas de los tres factores primos $5, 17, 661$ al cuerpo finito $\mathbb{F}_7[i] = G(\Z/7\Z)$. El Teorema \#202 establece la normalizaci\'on exacta de las tres fases unitarias $h_{5,7} = (0, 1)$, $h_{17,7} = (0, 6)$ y $h_{r,7} = (0, 1)$.
+
+\medskip
+\noindent\textbf{Enunciado completo del Teorema \#202 y motores estructurales.}
+En $G(\Z/7\Z) = \Z/7\Z \times \Z/7\Z$ con producto $\mathrm{gm}((a,b),(c,d)) = (ac - bd,\, ad + bc)$ y potencia recursiva $\mathrm{gp}(z, n)$, sean $h_{5,7} = (0, 1)$, $h_{17,7} = (0, 6)$ y $h_{r,7} = (0, 1)$. Se demuestran:
+\begin{enumerate}
+\item \textbf{(Teorema \#202, \texttt{normalized7})} $\mathrm{gm}(h_{5,7}, (25, 0)) = (1, 2)^4$, $\mathrm{gm}(h_{17,7}, (289, 0)) = (1, 4)^4$ y $\mathrm{gm}(h_{r,7}, (436921, 0)) = (6, 25)^4$ en $G(\Z/7\Z)$.
+\item \textbf{(Motor 1)} Las normas enteras exactas son $1^2+2^2=5$ ($5^2=25$), $1^2+4^2=17$ ($17^2=289$) y $6^2+25^2=661$ ($661^2=436{,}921$).
+\item \textbf{(Motor 2)} En $G(\Z/7\Z)$, $(1, 2)^4 = (0, 4)$, $(1, 4)^4 = (0, 5)$ y $(6, 25)^4 = (0, 2)$, y las tres fases tienen norma unitaria $1 \pmod 7$.
+\item \textbf{(Motor 3)} Cada fase tiene orden exacto $4$: $h^2 = (-1, 0)$ y $h^4 = (1, 0)$.
+\item \textbf{(Motor 4)} Se verifican $h_{5,7} = h_{r,7}$, $h_{17,7} = (0, -1)$, $\mathrm{gm}(h_{5,7}, h_{17,7}) = (1, 0)$ y $\mathrm{gm}(\mathrm{gm}(h_{5,7}, h_{17,7}), h_{r,7}) = (0, 1)$.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+La demostraci\'on certifica incondicionalmente las tres normalizaciones m\'odulo $7$ de la familia $5^a \cdot 17 \cdot 661$ y sus propiedades de periodicidad y cancelaci\'on en $\mathbb{F}_7[i]$. No cierra por s\'i sola la exclusi\'on completa de $c = 1$ ni de $c = 2$, el cierre global de $N_3$ ni el problema $9/9$ para $\omega(E) \ge 4$.
+
+\section{Paso 1: Descomposiciones gaussianas y normas enteras (Motor 1)}
+
+Los tres primos impares del soporte $L = 5^a \cdot 17 \cdot 661$ son congruentes con $1 \pmod 4$, por lo que cada uno se factoriza en $\Z[i]$ como producto de un primo gaussiano por su conjugado:
+\begin{align*}
+5 &= 1^2 + 2^2 = |1 + 2i|^2, & 5^2 &= 25,\\
+17 &= 1^2 + 4^2 = |1 + 4i|^2, & 17^2 &= 289,\\
+661 &= 6^2 + 25^2 = 36 + 625 = |6 + 25i|^2, & 661^2 &= 436{,}921.
+\end{align*}
+Reduciendo los tres cuadrados de norma m\'odulo $7$:
+\begin{align*}
+25 &= 3 \cdot 7 + 4 \equiv 4 \pmod 7,\\
+289 &= 41 \cdot 7 + 2 \equiv 2 \pmod 7,\\
+436{,}921 &= 62{,}417 \cdot 7 + 2 \equiv 2 \pmod 7.
+\end{align*}
+Como $7 \nmid 5$, $7 \nmid 17$ y $7 \nmid 661$, los tres factores escalares $(25, 0)$, $(289, 0)$ y $(436{,}921, 0)$ son invertibles en $G(\Z/7\Z)$.
+
+\section{Paso 2: C\'alculo exacto de las tres cuartas potencias en $G(\Z/7\Z)$ (Motor 2)}
+
+Calculamos cada cuarta potencia paso a paso en $G(\Z/7\Z)$ usando $\mathrm{gm}((a,b),(c,d)) = (ac - bd,\, ad + bc) \bmod 7$:
+
+\medskip
+\noindent\textbf{Caso $p = 5$ ($\pi_5 = (1, 2)$):}
+\begin{align*}
+(1, 2)^2 &= (1 - 4,\, 2 + 2) = (-3, 4) \equiv (4, 4) \pmod 7,\\
+(1, 2)^4 &= (4, 4)^2 = (16 - 16,\, 16 + 16) = (0, 32) \equiv (0, 4) \pmod 7.
+\end{align*}
+En el miembro izquierdo: $\mathrm{gm}((0, 1), (4, 0)) = (0 \cdot 4 - 1 \cdot 0,\, 0 \cdot 0 + 1 \cdot 4) = (0, 4) = (1, 2)^4$.
+
+\medskip
+\noindent\textbf{Caso $p = 17$ ($\pi_{17} = (1, 4)$):}
+\begin{align*}
+(1, 4)^2 &= (1 - 16,\, 4 + 4) = (-15, 8) \equiv (6, 1) \pmod 7,\\
+(1, 4)^4 &= (6, 1)^2 = (36 - 1,\, 6 + 6) = (35, 12) \equiv (0, 5) \pmod 7.
+\end{align*}
+En el miembro izquierdo: $\mathrm{gm}((0, 6), (2, 0)) = (0,\, 12) \equiv (0, 5) = (1, 4)^4$.
+
+\medskip
+\noindent\textbf{Caso $p = 661$ ($\pi_{661} = (6, 25) \equiv (6, 4) \pmod 7$):}
+\begin{align*}
+(6, 4)^2 &= (36 - 16,\, 24 + 24) = (20, 48) \equiv (6, 6) \pmod 7,\\
+(6, 4)^4 &= (6, 6)^2 = (36 - 36,\, 36 + 36) = (0, 72) \equiv (0, 2) \pmod 7.
+\end{align*}
+En el miembro izquierdo: $\mathrm{gm}((0, 1), (2, 0)) = (0, 2) = (6, 25)^4$.
+
+Las tres igualdades coinciden exactamente, demostrando el Teorema \#202 (\texttt{normalized7}). Adem\'as, las normas en $\Z/7\Z$ son $0^2 + 1^2 = 1$ para $h_{5,7}$ y $h_{r,7}$, y $0^2 + 6^2 = 36 \equiv 1 \pmod 7$ para $h_{17,7}$.
+
+\section{Paso 3: Explicaci\'on estructural del colapso imaginario puro}
+
+?`Por qu\'e las tres cuartas potencias pierden simult\'aneamente su parte real m\'odulo $7$? La raz\'on reside en que en los tres casos el cuadrado $\pi_p^2 = (x, y)$ en $\Z/7\Z$ satisface $x \equiv \pm y \pmod 7$:
+\begin{itemize}
+\item para $p = 5$: $(1, 2)^2 \equiv (4, 4)$, con $x = y = 4$;
+\item para $p = 17$: $(1, 4)^2 \equiv (6, 1)$, con $x = 6 \equiv -1 = -y$;
+\item para $p = 661$: $(6, 4)^2 \equiv (6, 6)$, con $x = y = 6$.
+\end{itemize}
+Para cualquier par $(x, \pm x) \in G(\Z/7\Z)$, su cuadrado es
+\[
+(x, \pm x)^2 = (x^2 - x^2,\, \pm 2x^2) = (0,\, \pm 2x^2),
+\]
+cuya primera coordenada es id\'enticamente nula. Como adem\'as $p^2 \equiv 2x^2$ salvo signo, al normalizar por $p^2$ se obtiene inevitablemente $(0, \pm 1) = \pm i$.
+
+\section{Paso 4: Periodicidad de orden $4$ y cancelaci\'on algebraica (Motores 3 y 4)}
+
+Evaluamos las potencias sucesivas de $(0, 1)$ y $(0, 6) = (0, -1)$ en $G(\Z/7\Z)$ (Tabla~1):
+\begin{align*}
+(0, 1)^2 &= (0 - 1,\, 0) = (-1, 0) = (6, 0), & (0, 1)^4 &= (-1, 0)^2 = (1, 0),\\
+(0, 6)^2 &= (0 - 36,\, 0) \equiv (6, 0) = (-1, 0), & (0, 6)^4 &= (-1, 0)^2 = (1, 0).
+\end{align*}
+Por tanto, las tres fases generan el mismo subgrupo c\'iclico de orden $4$, $\{\pm 1, \pm i\} \subset \mathbb{F}_7[i]^\times$.
+
+\begin{center}
+\tablacaption{Tabla 1: Potencias sucesivas y cancelaci\'on de $h_{5,7}$, $h_{17,7}$ y $h_{r,7}$ en $G(\Z/7\Z)$.}
+{\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{rrrrrl}
+\hline
+Exponente $k$ & $h_{5,7}^k$ & $h_{17,7}^k$ & $h_{r,7}^k$ & $h_{5,7}^k \cdot h_{17,7}^k$ & Significado \\
+\hline
+0 & $(1, 0)$ & $(1, 0)$ & $(1, 0)$ & $(1, 0)$ & Identidad \\
+1 & $(0, 1)$ & $(0, 6)$ & $(0, 1)$ & $(1, 0)$ & Cancelaci\'on exacta $i(-i)=1$ \\
+2 & $(6, 0)$ & $(6, 0)$ & $(6, 0)$ & $(1, 0)$ & Semiper\'iodo $-1$ \\
+3 & $(0, 6)$ & $(0, 1)$ & $(0, 6)$ & $(1, 0)$ & Conjugado \\
+4 & $(1, 0)$ & $(1, 0)$ & $(1, 0)$ & $(1, 0)$ & Per\'iodo exacto $T = 4$ \\
+\hline
+\end{tabular}}
+\end{center}
+
+En particular, se cumplen $h_{5,7} = h_{r,7}$, $h_{17,7} = (0, -1)$, $\mathrm{gm}(h_{5,7}, h_{17,7}) = (1, 0)$ y adem\'as $\mathrm{gm}(\mathrm{gm}(h_{5,7}, h_{17,7}), h_{r,7}) = (0, 1)$ (Motor 4). En la exclusi\'on de $c = 1$ del Bloque 1 del C\'odigo \#1, esta periodicidad colapsa el par\'ametro infinito $a \ge 1$ en solo dos casos de paridad ($a$ par y $a$ impar), reduciendo una familia infinita de centros a una tabla finita m\'odulo $7$.
+
+Para completar la cadena algebraica que conecta el Teorema \#202 con la exclusi\'on de $c = 1$, observemos c\'omo act\'uan las orientaciones (conjugaciones $\mathrm{orient}(z, b) \in \{z, \bar{z}\}$):
+\begin{itemize}
+\item para $h_{5,7} = (0, 1) = i$, su conjugado es $\overline{h_{5,7}} = (0, 6) = -i = -h_{5,7}$;
+\item para $h_{17,7} = (0, 6) = -i$, su conjugado es $\overline{h_{17,7}} = (0, 1) = i = -h_{17,7}$;
+\item para $h_{r,7} = (0, 1) = i$, su conjugado es $\overline{h_{r,7}} = (0, 6) = -i = -h_{r,7}$.
+\end{itemize}
+En los tres factores primos, cambiar la orientaci\'on booleana $b \in \{\mathrm{false}, \mathrm{true}\}$ multiplica la fase \'unicamente por $-1$. Por tanto, el producto total de fases normalizadas de $L = 5^a \cdot 17 \cdot 661$ en $G(\Z/7\Z)$,
+\[
+\Phi_7(a, b_5, b_{17}, b_r) = \mathrm{orient}(h_{5,7}, b_5)^a \cdot \mathrm{orient}(h_{17,7}, b_{17}) \cdot \mathrm{orient}(h_{r,7}, b_r),
+\]
+satisface siempre $\Phi_7 \in \{(\pm 1, 0)\}$ cuando $a$ es par y $\Phi_7 \in \{(0, \pm 1)\}$ cuando $a$ es impar. La Tabla~2 resume el valor exacto de $\Phi_7$ en funci\'on de la paridad de $a$ y del n\'umero de conjugaciones aplicadas.
+
+\begin{center}
+\tablacaption{Tabla 2: Colapso del producto total $\Phi_7(a, b_5, b_{17}, b_r)$ en $G(\Z/7\Z)$ para todo $a \ge 1$.}
+{\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{rrrl}
+\hline
+Paridad de $a$ & $h_{5,7}^a$ & Producto $\Phi_7$ (m\'odulo $\pm 1$) & Coordenada nula en $\Z/7\Z$ \\
+\hline
+$a = 2k$ (par) & $(\pm 1, 0)$ & $(\pm 1, 0)$ & Parte imaginaria nula ($v = 0$) \\
+$a = 2k + 1$ (impar) & $(0, \pm 1)$ & $(0, \pm 1)$ & Parte real nula ($u = 0$) \\
+\hline
+\end{tabular}}
+\end{center}
+
+De aqu\'i se deduce de golpe que ninguna combinaci\'on de signos, orientaciones ni exponentes $a \ge 1$ puede producir una fase con ambas coordenadas simult\'aneamente no nulas en $\mathbb{F}_7[i]$, cerrando la rama $c = 1$ para toda la familia infinita de manera uniforme.
+
+\section{Paso 5: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+
+El paquete formal incluye el extracto puro \path{Teorema202Normalized7.lean} y el m\'odulo verificado \path{Teorema202Normalized7Verificado.lean} (Motores 1--4 y Teorema Maestro), compilados en serie con Lean 4.36.0 + Mathlib (\texttt{EXIT\_CODE = 0}, \texttt{0 sorry}, \texttt{0 sorryAx}, sin \texttt{native\_decide}).
+
+A diferencia de los teoremas que requieren aritm\'etica de cuerpos finitos completos o reciprocidad cuadr\'atica, el Teorema \#202 y sus cuatro motores se certifican exclusivamente con el import m\'inimo \path{Mathlib.Data.ZMod.Basic}, sin recurrir a \texttt{Classical.choice} en ninguna de las seis declaraciones auditadas (Tabla~3). Adem\'as, la verificaci\'on independiente en SymPy reproduce exactamente las tres cuartas potencias enteras: $(1+2i)^4 = -7 - 24i \equiv (0, 4) \pmod 7$, $(1+4i)^4 = 161 - 240i \equiv (0, 5) \pmod 7$, y para $6+25i$ se obtiene $(6+25i)^2 = -589 + 300i$ y $(6+25i)^4 = 256{,}921 - 353{,}400i \equiv (0, 2) \pmod 7$ (con $256{,}921 = 7 \cdot 36{,}703$ y $-353{,}400 = 7 \cdot (-50{,}486) + 2$).
+
+Obs\'ervese finalmente que el orden $4$ de cada fase normalizada divide exactamente a $7 + 1 = 8$, orden del subgrupo unitario $U_1(\mathbb{F}_7[i]) = \{z \in \mathbb{F}_7[i]^\times : N(z) = 1\}$ dentro del grupo multiplicativo c\'iclico $\mathbb{F}_{49}^\times$ de orden $48 = 6 \cdot 8$. Los ocho elementos exactos de $U_1(\mathbb{F}_7[i])$ se dividen en dos capas de cuatro elementos:
+\begin{itemize}
+\item los cuatro elementos de orden $\le 4$ sobre los ejes coordenados: $(1, 0)$, $(6, 0) = (-1, 0)$, $(0, 1) = +i$ y $(0, 6) = -i$;
+\item los cuatro elementos de orden exacto $8$ fuera de los ejes: $(2, 2)$, $(2, 5)$, $(5, 2)$ y $(5, 5)$ (todos con $x^2 + y^2 = 4 + 4 = 8 \equiv 1 \pmod 7$).
+\end{itemize}
+
+\begin{center}
+\tablacaption{Tabla 3: Estructura completa del subgrupo unitario $U_1(\mathbb{F}_7[i])$ de orden $8$.}
+{\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{rrrrl}
+\hline
+Elemento $(x, y)$ & $x^2 + y^2 \bmod 7$ & Orden & Capa & Presencia en \texttt{normalized7} \\
+\hline
+$(1, 0)$ & 1 & 1 & Eje real & Identidad ($h^4$) \\
+$(6, 0)$ & 1 & 2 & Eje real & Semiper\'iodo ($h^2 = -1$) \\
+$(0, 1)$ & 1 & 4 & Eje imag. & $h_{5,7}$ y $h_{r,7}$ \\
+$(0, 6)$ & 1 & 4 & Eje imag. & $h_{17,7}$ \\
+$(2, 2), (2, 5), (5, 2), (5, 5)$ & 1 & 8 & Diagonal & Ninguna fase cae aqu\'i \\
+\hline
+\end{tabular}}
+\end{center}
+
+El hecho de que las tres fases normalizadas $h_{5,7}, h_{17,7}, h_{r,7}$ caigan todas en la primera capa —y ninguna en la segunda capa de orden $8$— constituye la obstrucci\'on estructural exacta que cierra la rama $c = 1$ de la familia $L = 5^a \cdot 17 \cdot 661$ para todo exponente $a \ge 1$.
+
+Para verificar expl\'icitamente la estructura c\'iclica de $U_1(\mathbb{F}_7[i])$, tomamos el generador $\zeta = (2, 2) \in G(\Z/7\Z)$, cuya norma es $2^2 + 2^2 = 8 \equiv 1 \pmod 7$:
+\begin{align*}
+\zeta^2 &= (4 - 4,\, 4 + 4) = (0, 8) \equiv (0, 1) = h_{5,7} = h_{r,7},\\
+\zeta^4 &= (0, 1)^2 = (-1, 0) = (6, 0),\\
+\zeta^6 &= (0, 1) \cdot (6, 0) = (0, 6) = h_{17,7},\\
+\zeta^8 &= (6, 0)^2 = (1, 0).
+\end{align*}
+As\'i, las tres fases normalizadas del Teorema \#202 son todas potencias pares de $\zeta$ ($\zeta^2$, $\zeta^6$ y $\zeta^2$), pertenecientes al subgrupo de \'indice $2$ generado por $i = (0, 1)$, y nunca alcanzan los elementos impares $\zeta, \zeta^3, \zeta^5, \zeta^7$ situados fuera de los ejes coordenados.
+
+\begin{center}
+\tablacaption{Tabla 4: Correspondencia formal y axiomas certificados (\texttt{\#print axioms}) en Lean 4.36.0.}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{5.5cm}p{5.8cm}p{3.8cm}}
+\hline
+Declaraci\'on Lean 4 & Rol en la demostraci\'on & Axiomas \\
+\hline
+\path{teorema_202_normalized7} & Paso 2: Teorema \#202 (\texttt{normalized7}) & \texttt{[propext, Quot.sound]} \\
+\path{motor1_normas_gaussianas_5_17_661} & Paso 1: normas $5, 17, 661$ y cuadrados & \texttt{[propext]} \\
+\path{motor2_evaluacion_explicita_mod7} & Paso 2: evaluaci\'on expl\'icita y norma $1$ & \texttt{[propext, Quot.sound]} \\
+\path{motor3_periodicidad_orden4_mod7} & Paso 4: orden exacto $4$ en $G(\Z/7\Z)$ & \texttt{[propext, Quot.sound]} \\
+\path{motor4_colapso_y_cancelacion_mod7} & Paso 4: colapso y cancelaci\'on $i(-i)=1$ & \texttt{[propext, Quot.sound]} \\
+\path{teorema_maestro_202} & Conjunci\'on maestra certificada & \texttt{[propext, Quot.sound]} \\
+\hline
+\end{tabular}}
+\end{center}
+
+\noindent\textbf{Cierre honesto.}
+Queda completamente demostrado y certificado en Lean 4.36.0 + Mathlib y SymPy el Teorema \#202 (\texttt{normalized7}). El cierre global de $N_3$ y la resoluci\'on del problema $9/9$ estrictamente positivo para $\omega(E) \ge 4$ permanecen abiertos fuera de este teorema individual.
+
+\end{document}
